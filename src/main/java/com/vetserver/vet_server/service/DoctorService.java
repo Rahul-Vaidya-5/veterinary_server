@@ -1,7 +1,10 @@
 package com.vetserver.vet_server.service;
 import com.vetserver.vet_server.model.Doctor;
 import com.vetserver.vet_server.repository.DoctorRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class DoctorService {
@@ -11,7 +14,10 @@ public class DoctorService {
         this.doctorRepository = doctorRepository;
     }
 
-    public Doctor registerDoctor(Doctor doctor) {
+    public Doctor registerDoctor(Doctor doctor, HttpServletRequest request) {
+        doctor.setCreateIp(request.getRemoteAddr());
+        doctor.setCreateDate(LocalDateTime.now());
+        doctor.setCreatedBy("system"); // or logged-in user
         return doctorRepository.save(doctor);
     }
 
